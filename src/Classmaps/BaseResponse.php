@@ -7,6 +7,7 @@ namespace KgBot\SO24\Classmaps;
 use Illuminate\Support\Collection;
 use KgBot\SO24\Exceptions\RequiredPropertyException;
 
+#[\AllowDynamicProperties]
 abstract class BaseResponse implements ResponseInterface
 {
 

@@ -4,6 +4,7 @@
 namespace KgBot\SO24\Classmaps;
 
 
+#[\AllowDynamicProperties]
 class SingleResource
 {
 	public $APIException;
