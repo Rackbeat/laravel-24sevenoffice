@@ -68,7 +68,10 @@ use KgBot\SO24\Exceptions\SO24RequestException;
 use SoapClient;
 use SoapFault;
 
-libxml_disable_entity_loader( false );
+// NOTE: libxml_disable_entity_loader( false ) was called here. It is deprecated since PHP 8.0
+// and unnecessary since libxml 2.9.0, where external entity loading is off by default.
+// Verified against the live 24SO auth WSDL on PHP 8.3: identical parse with and without it
+// (18 functions, 28 types). Calling it with `false` only weakened XXE protection process-wide.
 
 class Request
 {
